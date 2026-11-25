@@ -1,4 +1,4 @@
-const CACHE = "all-sky-v1";
+const CACHE = "all-sky-v2";
 const ASSETS = [
   "./",
   "./index.html",
