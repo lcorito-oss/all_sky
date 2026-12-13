@@ -3143,7 +3143,7 @@ function renderStrip(){
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
     const e = elong(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 18));
     const label = d.toLocaleDateString("es",{weekday:"short", timeZone:TZ}).replace(".","");
-    items += '<button type="button" class="strip-day' + (i === 0 ? ' today' : '') + '" data-y="' + d.getFullYear() + '" data-m="' + d.getMonth() + '" data-d="' + d.getDate() + '">' + moon(e) + '<span class="sd">' + label + ' ' + d.getDate() + '</span><span class="sp">' + Math.round(illum(e)*100) + '%</span></button>';
+    items += '<button type="button" class="strip-day' + (i === 0 ? ' today' : '') + '" data-y="' + d.getFullYear() + '" data-m="' + d.getMonth() + '" data-d="' + d.getDate() + '">' + moon(e, false, moonTransit(d.getFullYear(), d.getMonth(), d.getDate())) + '<span class="sd">' + label + ' ' + d.getDate() + '</span><span class="sp">' + Math.round(illum(e)*100) + '%</span></button>';
   }
   $("tira").innerHTML = '<h2>Próximos 7 días</h2>'
     + '<div class="cycle"><span>Día ' + age.toFixed(1) + ' de ' + SYN.toFixed(1) + ' del ciclo</span><div class="progress"><div style="width:' + pct + '%"></div></div><span>' + pct + '%</span></div>'
@@ -3672,7 +3672,7 @@ function renderCalendar(){
       : '<span class="ev">' + MAIN[ev.i] + '<br>' + hora(new Date(ev.t)) + '</span>').join("");
     const eclipse = dayEvents.find(ev => ev.kind === "eclipse");
     const extraLabel = eclipse ? ", eclipse lunar " + eclipse.tipo.toLowerCase() : "";
-    h += '<button class="' + cls + '" data-d="' + d + '" aria-label="' + d + ' de ' + MESES[month] + ': ' + nombre(e) + ', ' + Math.round(illum(e)*100) + '%' + extraLabel + '"><span class="n">' + d + '</span>' + moon(e) + '<span class="p">' + Math.round(illum(e)*100) + '%</span>' + labels + '</button>';
+    h += '<button class="' + cls + '" data-d="' + d + '" aria-label="' + d + ' de ' + MESES[month] + ': ' + nombre(e) + ', ' + Math.round(illum(e)*100) + '%' + extraLabel + '"><span class="n">' + d + '</span>' + moon(e, false, moonTransit(year, month, d)) + '<span class="p">' + Math.round(illum(e)*100) + '%</span>' + labels + '</button>';
   }
   $("grid").innerHTML = h;
   $("events").innerHTML = evs.map(ev => {
